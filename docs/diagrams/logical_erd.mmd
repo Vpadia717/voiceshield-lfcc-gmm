@@ -1,0 +1,32 @@
+erDiagram
+  RUN ||--o{ UTTERANCE_SCORE : produces
+  PROTOCOL_RECORD ||--o{ UTTERANCE_SCORE : identifies
+  RUN ||--o{ ATTACK_SUMMARY : produces
+  RUN {
+    string run_dir PK
+    string run_type
+    string feature_hash
+    float threshold
+  }
+  PROTOCOL_RECORD {
+    string split PK
+    string utterance_id PK
+    string speaker_id
+    string attack_id
+    string label
+    string audio_path
+  }
+  UTTERANCE_SCORE {
+    string run_dir PK,FK
+    string split PK,FK
+    string utterance_id PK,FK
+    float score
+    string prediction
+  }
+  ATTACK_SUMMARY {
+    string run_dir PK,FK
+    string attack_id PK
+    int spoof_trials
+    int accepted_spoofs
+    float acceptance_rate
+  }

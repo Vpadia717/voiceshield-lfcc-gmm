@@ -1,0 +1,44 @@
+[dataset]
+root = "data/ASVspoof2019_LA"
+train_audio_dir = "ASVspoof2019_LA_train/flac"
+dev_audio_dir = "ASVspoof2019_LA_dev/flac"
+eval_audio_dir = "ASVspoof2019_LA_eval/flac"
+protocol_dir = "ASVspoof2019_LA_cm_protocols"
+train_protocol = "ASVspoof2019.LA.cm.train.trn.txt"
+dev_protocol = "ASVspoof2019.LA.cm.dev.trl.txt"
+eval_protocol = "ASVspoof2019.LA.cm.eval.trl.txt"
+
+[audio]
+sample_rate = 16000
+channels = 1
+
+[lfcc]
+frame_ms = 25.0
+hop_ms = 10.0
+fft_size = 512
+window = "hamming"
+filter_count = 40
+min_frequency_hz = 0.0
+max_frequency_hz = 8000.0
+static_coefficients = 20
+include_delta = false
+include_delta_delta = false
+log_energy_floor = 1e-10
+
+[gmm]
+components_per_class = 16
+covariance_type = "diag"
+random_seed = 42
+reg_covar = 1e-6
+max_iter = 100
+tol = 1e-3
+
+[sampling]
+frames_per_utterance = 100
+max_frames_per_class = 200000
+random_seed = 42
+
+[evaluation]
+positive_class = "bonafide"
+score_direction = "higher_is_bonafide"
+threshold_rule = "minimize_absolute_fpr_minus_fnr_on_development"

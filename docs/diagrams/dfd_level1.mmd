@@ -1,0 +1,11 @@
+flowchart LR
+  R[Researcher / CLI operator] -->|F1 commands and paths| P1((1.0 Validate inputs))
+  D1[(D1 LA protocols and audio)] -->|F2 protocol rows| P1
+  P1 -->|F3 validated records| P2((2.0 Decode and extract LFCC))
+  D1 -->|F4 audio| P2
+  P2 -->|F5 train and dev features| P3((3.0 Fit and calibrate))
+  P3 -->|F6 model, threshold, config| D2[(D2 Frozen run)]
+  P2 -->|F7 evaluation or clip features| P4((4.0 Score and report))
+  D2 -->|F8 frozen detector| P4
+  P4 -->|F9 evaluation files| D3[(D3 Evaluation outputs)]
+  P4 -->|F10 results| R

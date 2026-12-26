@@ -1,0 +1,12 @@
+flowchart LR
+  R((Researcher / CLI operator))
+  subgraph VoiceShield
+    V([Validate dataset])
+    T([Train and calibrate])
+    E([Evaluate frozen detector])
+    P([Predict one clip])
+  end
+  R --- V
+  R --- T
+  R --- E
+  R --- P

@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+actor "Researcher / CLI operator" as R
+rectangle VoiceShield {
+  usecase "Validate dataset" as V
+  usecase "Train and calibrate" as T
+  usecase "Evaluate frozen detector" as E
+  usecase "Predict one clip" as P
+}
+R -- V
+R -- T
+R -- E
+R -- P
+@enduml
